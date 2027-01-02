@@ -1,0 +1,42 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T5: one-error RS list recovery k = 2, l = 3 exact threshold is 10 points (F_11 witness: 9 points fail; #5055 bound 11 unattained since 2 does not divide 1)",
+  "claim": "e1_k2_l3_list_recovery_witness. Merged #5055 proves that Reed-Solomon list recovery with e errors and lists of size l is decided on l(k+e)+e+1 points over every field and domain, and that this bound is attained only if e+1 divides k-1. For e=1, k=2, l=3 the bound is 3*(2+1)+1+1 = 11 and it is not attained, since e+1 = 2 does not divide k-1 = 1, so 10 points decide; whether 9 points already decide is not settled by #5055. This submission gives an explicit witness over F_11 showing that 9 points do not decide. Here 'decided on t points' is used in the local-to-global sense of #5055: the property that some polynomial of degree < k lies in the lists at all but at most e domain points must already be determined by every t-subset of the domain. The Lean statement is the elementary existential form of the failure at t = 9: there are lists L i of size 3 (injective L i : Fin 3 -> ZMod 11) on the 10 points i = 0, ..., 9 of ZMod 11 such that every line a + b*i misses the lists at at least two points (for all a b : ZMod 11 there are i != j with a + b*i not in L i and a + b*j not in L j), while deleting any one point y admits a line missing the remaining lists at at most one further point z. The lists, in point order 0..9, are {1,2,3}, {0,2,8}, {0,1,8}, {0,6,9}, {0,2,4}, {2,9,10}, {0,7,8}, {0,4,9}, {0,1,6}, {0,1,5}. Exhaustive check over all 121 lines of F_11: the minimum number of misses on the 10 points is exactly 2, attained by exactly five lines whose miss pairs partition the domain: (a,b) = (0,0) misses {0,5}, (1,9) misses {1,8}, (2,6) misses {2,6}, (3,8) misses {3,9}, (3,10) misses {4,7}; deleting any one point leaves exactly one line missing at most one of the remaining nine points. Hence 9 points do not decide one-error list recovery for k = 2, l = 3, and combined with #5055 (10 points decide, since the bound 11 is unattained here) the exact threshold for (e,k,l) = (1,2,3) is 10 points. Proof: the explicit table above, proved by decide in Lean 4.36.0 against Mathlib, axioms propext, Classical.choice, Quot.sound only, no sorry and no maxHeartbeats; the witness was found by SAT search and verified by exhaustive enumeration over all 121 lines and all ten 9-point subsets. Honest scope: exactness of the threshold 10 uses #5055 for the upper side; the new content is the formalized F_11 witness that 9 points fail, closing the gap left by #5055's non-attainment at (1,2,3). No claim is made for any other (e,k,l), and the Lean statement is the elementary existential over ZMod 11 above rather than a general list-recovery definition.",
+  "novelty": "Closes the explicit gap left by merged #5055 at (e,k,l) = (1,2,3): its bound l(k+e)+e+1 = 11 is unattained there because e+1 = 2 does not divide k-1 = 1, so 10 points decide, but #5055 does not settle whether 9 points already decide. The formalized F_11 witness (lists of size 3 on 10 points, every line missing at least twice, every 9-point subset admitting a line missing at most once) shows 9 points fail, raising the lower side to meet the 10-point upper side, so the exact threshold is 10. Same bound-raising witness shape as credited #3794/#5150. No claim for other (e,k,l).",
+  "prior_art": [
+    {
+      "reference": "Merged PR #5055: RS list recovery with e errors, lists of size l, is decided on l(k+e)+e+1 points, every field and domain; attained only if e+1 | k-1",
+      "relationship": "Anchor theorem: at (e,k,l)=(1,2,3) its bound 11 is unattained (2 does not divide 1), so 10 points decide; this witness shows 9 points do not decide, making the threshold exactly 10. Its statement and setting are credited; no proof or code reused."
+    }
+  ],
+  "research_direction": "Summit T5 RS list recovery; closes the gap left by #5055's non-attainment at (e,k,l)=(1,2,3) with a formalized F_11 witness, exact threshold 10 points.",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "authors": [
+          "Merged PR #5055 contributors"
+        ],
+        "title": "RS list recovery with e errors, lists of size l, is decided on l(k+e)+e+1 points, every field and domain; attained only if e+1 | k-1",
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/5055",
+        "priority_evidence": "Merged before the 2027-01-01 title snapshot (latest #5183); bound and attainment condition verified from the merged title.",
+        "relationship": "Anchored merged theorem whose non-attainment gap at (1,2,3) this witness closes."
+      }
+    ],
+    "discovery_basis": "Merged #5055 leaves (e,k,l)=(1,2,3) between 9 and 10 deciding points: bound 11 unattained (2 does not divide 1) gives 10 decide, with 9 unsettled. A SAT search (CaDiCaL) over lists of size 3 on 10 points of F_11, with a witness line per deleted point and every line missing at least twice, found the table in the claim; the five minimum-miss lines have miss pairs partitioning the domain. Verified by exhaustive enumeration over all 121 lines and all ten 9-point subsets, and formalized as an elementary existential over ZMod 11 proved by decide, local Lean 4.36.0 compile, standard axioms."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-one-error-list-recovery-k2-l3-threshold-10.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/t5-one-error-list-recovery-k2-l3-threshold-10.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x058c609aB07AcA0D7088eda91d7B441c616a04da",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Identified the (e,k,l)=(1,2,3) residual from merged #5055's non-attainment condition, found the F_11 list-recovery witness by SAT search, verified it exhaustively over all 121 lines, and formalized it in Lean as an elementary ZMod 11 existential proved by decide. Work done by an AI agent operated by the account holder."
+  },
+  "limitations": "Only (e,k,l)=(1,2,3) is settled; no general-(e,k,l) threshold is claimed, and the analogous l=2 case is not included. Exactness of the threshold 10 combines this witness (9 points fail) with merged #5055 (10 points decide via non-attainment of its bound 11); the Lean statement is the elementary existential over ZMod 11, not a general list-recovery definition. The witness was found by SAT search and the Lean proof is by decide on the explicit table."
+}

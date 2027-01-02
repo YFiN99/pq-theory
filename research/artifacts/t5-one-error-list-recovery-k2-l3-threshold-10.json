@@ -1,0 +1,11 @@
+{
+  "version": 2,
+  "imports": [
+    "Mathlib.Data.ZMod.Basic",
+    "Mathlib.Data.Fin.VecNotation",
+    "Mathlib.Tactic"
+  ],
+  "source": "\n/-- One-error list recovery, k = 2, l = 3 over `ZMod 11`: lists of size 3 on\nthe 10 points `0, …, 9` such that no line `a + b * x` misses the lists at\nat most one point, while deleting any one point admits a line missing the\nremaining lists at at most one point.  Hence 9 points do not decide\none-error list recovery for k = 2, l = 3; with merged #5055 (bound\nl * (k + e) + e + 1 = 11, attained only if e + 1 ∣ k - 1, here 2 ∤ 1, so\n10 points decide) the exact threshold is 10. -/\ntheorem e1_k2_l3_list_recovery_witness :\n    ∃ L : Fin 10 → Fin 3 → ZMod 11,\n      (∀ i, Function.Injective (L i)) ∧\n      (∀ a b : ZMod 11, ∃ i j : Fin 10, i ≠ j ∧\n        (∀ t, L i t ≠ a + b * (i : ZMod 11)) ∧\n        (∀ t, L j t ≠ a + b * (j : ZMod 11))) ∧\n      (∀ y : Fin 10, ∃ a b : ZMod 11, ∃ z : Fin 10,\n        ∀ i : Fin 10, i ≠ y → i ≠ z →\n          ∃ t, L i t = a + b * (i : ZMod 11)) := by\n  refine ⟨![![1, 2, 3], ![0, 2, 8], ![0, 1, 8], ![0, 6, 9], ![0, 2, 4],\n    ![2, 9, 10], ![0, 7, 8], ![0, 4, 9], ![0, 1, 6], ![0, 1, 5]], ?_⟩\n  decide\n",
+  "theorem": "e1_k2_l3_list_recovery_witness",
+  "dependencies": []
+}
